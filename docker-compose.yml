@@ -90,6 +90,9 @@ services:
       - hermes-data:/opt/data
       # Mount Enterprise Skills into Hermes
       - /home/murray/enterprise-skills:/opt/data/skills/enterprise:ro
+      # T3 Local ACP sends host workspace paths; preserve those paths in Docker.
+      - /home/murray/.t3/scratch:/home/murray/.t3/scratch
+      - /home/murray/.t3/worktrees:/home/murray/.t3/worktrees
     command: ["gateway", "run", "--accept-hooks"]
     restart: unless-stopped
     cap_drop:

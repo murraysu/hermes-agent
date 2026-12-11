@@ -171,6 +171,6 @@ networks:
       config:
         - subnet: 172.22.0.0/16
   webstack:
-    # Owned by the crawl4ai webstack compose (hermes volume: profiles/analyzer/webstack/crawl4ai).
+    # Owned by the crawl4ai webstack compose (ai-stack role: webstack).
     external: true
     name: crawl4ai_webstack

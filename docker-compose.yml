@@ -118,7 +118,7 @@ services:
   # Redis — Cache for LiteLLM
   # ====================
   redis:
-    image: redis:8.10.2
+    image: redis:8.12.2
     container_name: hermes-redis
     command: redis-server --port 6379
     ports:
@@ -138,7 +138,8 @@ services:
   nginx:
     # 2026-10-22 安全修補：1.31.5 受 CVE-2026-15176/93479/95101/97629/97205/90439 影響（1.31.7+ 修正）。
     # 原本浮動 tag nginx:alpine；改為版本＋digest 釘死，升版要明確改這行。
-    image: nginx:1.31.8-alpine@sha256:e2d97c2b8c016f12c2f1a27d095685063b2f281c4edf2babfde6001cf4fb77a8
+    # 2026-12-11：1.31.8 -> 1.31.11
+    image: nginx:1.31.11-alpine@sha256:05bbdd396baa23e1a0d84ea5d8794b5fc2ff3f1039570159041fd859d7fec96e
     container_name: hermes-nginx
     ports:
       - "80:80"
